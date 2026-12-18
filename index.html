@@ -1,0 +1,552 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Emergency Command Center</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #080f1e;
+  color: #e8eefb;
+}
+
+header {
+  background: #111c30;
+  padding: 18px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #293751;
+  gap: 12px;
+}
+
+.logo {
+  font-size: 21px;
+  font-weight: bold;
+}
+
+.logo span { color: #ff4d5d; }
+
+.status {
+  color: #4ade80;
+  font-size: 12px;
+}
+
+.container {
+  max-width: 1250px;
+  margin: auto;
+  padding: 25px 18px;
+}
+
+.hero {
+  background: linear-gradient(120deg,#781d2c,#e52c45);
+  padding: 30px;
+  border-radius: 14px;
+  margin-bottom: 22px;
+}
+
+.hero h1 {
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+.hero p {
+  color: #ffe3e6;
+  line-height: 1.6;
+}
+
+.call {
+  display: inline-block;
+  background: white;
+  color: #d71935;
+  text-decoration: none;
+  padding: 14px 22px;
+  margin-top: 20px;
+  border-radius: 8px;
+  font-weight: bold;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 15px;
+  margin-bottom: 22px;
+}
+
+.stat, .panel {
+  background: #111c30;
+  border: 1px solid #283751;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.stat small {
+  color: #9baac1;
+}
+
+.stat h2 {
+  margin-top: 12px;
+  font-size: 28px;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.panel h2 {
+  font-size: 19px;
+  margin-bottom: 18px;
+}
+
+label {
+  display: block;
+  margin: 14px 0 7px;
+  color: #b8c5d9;
+  font-size: 14px;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 13px;
+  background: #091426;
+  color: white;
+  border: 1px solid #34445f;
+  border-radius: 7px;
+  outline: none;
+  font-size: 14px;
+}
+
+textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+button {
+  padding: 13px 17px;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+  font-weight: bold;
+  margin-top: 12px;
+}
+
+.primary {
+  background: #2563eb;
+  color: white;
+}
+
+.danger {
+  background: #dc3545;
+  color: white;
+}
+
+.green {
+  background: #059669;
+  color: white;
+}
+
+button:hover {
+  opacity: .85;
+}
+
+.full {
+  width: 100%;
+}
+
+.result {
+  margin-top: 18px;
+  padding: 16px;
+  background: #172945;
+  border-left: 4px solid #3b82f6;
+  border-radius: 7px;
+  line-height: 1.7;
+  white-space: pre-line;
+}
+
+.incident {
+  padding: 13px;
+  border-bottom: 1px solid #34445f;
+  line-height: 1.6;
+}
+
+.incident:last-child {
+  border: none;
+}
+
+.badge {
+  display: inline-block;
+  background: #71313b;
+  color: #ffc1c7;
+  padding: 4px 8px;
+  border-radius: 5px;
+  font-size: 11px;
+}
+
+.map {
+  background: #172945;
+  border-radius: 8px;
+  padding: 17px;
+  line-height: 1.8;
+  margin-top: 12px;
+  overflow-wrap: anywhere;
+}
+
+.notice {
+  margin-top: 22px;
+  background: #392819;
+  border: 1px solid #a65a20;
+  padding: 16px;
+  border-radius: 9px;
+  color: #ffcf9d;
+  line-height: 1.6;
+}
+
+footer {
+  text-align: center;
+  color: #8191aa;
+  padding: 25px;
+  margin-top: 20px;
+}
+
+@media(max-width:750px) {
+  .layout { grid-template-columns: 1fr; }
+  .stats { grid-template-columns: 1fr; }
+  .hero h1 { font-size: 24px; }
+  header { flex-wrap: wrap; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">🚨 <span>AI</span> EMERGENCY COMMAND</div>
+  <div class="status">● INTERFACE ONLINE</div>
+</header>
+
+<div class="container">
+
+<section class="hero">
+  <h1>Emergency Response Center</h1>
+  <p>Intelligent emergency assistance, incident reporting
+     and location-based safety support.</p>
+  <a class="call" href="tel:112">📞 CALL EMERGENCY 112</a>
+</section>
+
+<section class="stats">
+  <div class="stat">
+    <small>REPORTED INCIDENTS</small>
+    <h2 id="total">0</h2>
+  </div>
+  <div class="stat">
+    <small>HIGH SEVERITY REPORTS</small>
+    <h2 id="high">0</h2>
+  </div>
+  <div class="stat">
+    <small>GPS STATUS</small>
+    <h2 id="gps" style="font-size:19px">OFFLINE</h2>
+  </div>
+</section>
+
+<div class="layout">
+
+<!-- EMERGENCY REPORT -->
+
+<section class="panel">
+<h2>🚨 Report an Emergency</h2>
+
+<label>Your Name (optional)</label>
+<input id="name" placeholder="Enter your name">
+
+<label>Emergency Category</label>
+<select id="type">
+  <option value="Medical">Medical Emergency</option>
+  <option value="Fire">Fire Emergency</option>
+  <option value="Accident">Road Accident</option>
+  <option value="Flood">Flood / Natural Disaster</option>
+  <option value="Crime">Personal Safety</option>
+  <option value="Other">Other Emergency</option>
+</select>
+
+<label>Severity</label>
+<select id="severity">
+  <option value="High">🔴 High - Immediate danger</option>
+  <option value="Medium">🟠 Medium - Urgent assistance</option>
+  <option value="Low">🟢 Low - Non-urgent</option>
+</select>
+
+<label>Describe the situation</label>
+<textarea id="description"
+placeholder="Explain what happened and whether anyone is in danger..."></textarea>
+
+<button class="primary full" onclick="reportEmergency()">
+  SUBMIT EMERGENCY REPORT
+</button>
+
+<button class="green full" onclick="getLocation()">
+  📍 DETECT MY LOCATION
+</button>
+
+<div class="map" id="location">
+  GPS location has not been detected.
+</div>
+
+<button class="primary full" onclick="shareReport()">
+  SHARE EMERGENCY DETAILS
+</button>
+</section>
+
+<!-- AI ASSISTANT -->
+
+<section class="panel">
+<h2>🤖 Smart Emergency Assistant</h2>
+
+<p style="color:#9baac1;line-height:1.6">
+Describe your situation to receive basic safety guidance.
+This assistant does not diagnose medical conditions.
+</p>
+
+<label>What is happening?</label>
+<textarea id="question"
+placeholder="Example: There is a fire in my building..."></textarea>
+
+<button class="primary full" onclick="askAI()">
+  GENERATE SAFETY GUIDANCE
+</button>
+
+<div id="answer" class="result">
+  Emergency guidance will appear here.
+</div>
+
+<div class="notice">
+  ⚠ If someone is in immediate danger, call 112
+  directly. Do not wait for this assistant.
+</div>
+</section>
+
+<!-- INCIDENT HISTORY -->
+
+<section class="panel">
+<h2>📋 Incident Management</h2>
+<div id="history">
+  <p style="color:#9baac1">No incidents reported yet.</p>
+</div>
+<button class="danger full" onclick="clearHistory()">
+  CLEAR LOCAL HISTORY
+</button>
+</section>
+
+<!-- RESPONSE GUIDE -->
+
+<section class="panel">
+<h2>🛡 Emergency Safety Guide</h2>
+<div style="line-height:2;color:#c6d2e4">
+  <p>🏥 <b>Medical:</b> Call 112 and follow the operator's instructions.</p>
+  <p>🔥 <b>Fire:</b> Evacuate safely. Avoid elevators and smoke.</p>
+  <p>🚗 <b>Accident:</b> Protect yourself from traffic and request help.</p>
+  <p>🌊 <b>Flood:</b> Move to higher ground and avoid floodwater.</p>
+  <p>🛡 <b>Personal safety:</b> Move to a safe place and call 112 if threatened.</p>
+</div>
+</section>
+
+</div>
+
+<div class="notice">
+  <b>Important:</b> This is a demonstration interface.
+  Reports remain on this browser only. No emergency services,
+  police, hospitals or dispatch centers are automatically notified.
+  GPS requires your permission and a secure connection.
+</div>
+
+</div>
+
+<footer>
+  AI Emergency Response System<br>
+  Stay Alert • Stay Safe • Save Lives
+</footer>
+
+<script>
+let currentLocation = null;
+let incidents = [];
+
+const guides = {
+  medical: "Call 112 for immediate assistance. Check responsiveness and normal breathing. Follow the emergency operator's instructions. Do not move someone with a suspected serious injury unless they are in immediate danger.",
+  fire: "Evacuate immediately using a safe exit. Stay low if there is smoke. Never use elevators. Do not re-enter the building. Call 112 from a safe location.",
+  accident: "Call 112 if anyone is injured. Stay away from moving traffic. Do not move seriously injured people unless they face immediate danger. Follow responders' instructions.",
+  flood: "Move to higher ground. Avoid walking or driving through floodwater. Stay away from electrical wires. Follow official evacuation instructions.",
+  crime: "Move to a safe public location if possible. Avoid confrontation. Call 112 if you are in immediate danger. Contact someone you trust.",
+  other: "Move away from danger. Contact emergency services if urgent help is needed. Explain your location and situation clearly."
+};
+
+function safeText(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&":"&amp;", "<":"&lt;", ">":"&gt;",
+    '"':"&quot;", "'":"&#39;"
+  })[char]);
+}
+
+function askAI() {
+  const question = document.getElementById("question")
+    .value.trim().toLowerCase();
+
+  if (!question) {
+    alert("Please describe your emergency.");
+    return;
+  }
+
+  let category = "other";
+
+  if (/heart|bleed|medical|injury|unconscious|breath/.test(question))
+    category = "medical";
+  else if (/fire|smoke|burn/.test(question))
+    category = "fire";
+  else if (/accident|crash|vehicle/.test(question))
+    category = "accident";
+  else if (/flood|earthquake|storm|disaster/.test(question))
+    category = "flood";
+  else if (/attack|threat|crime|unsafe/.test(question))
+    category = "crime";
+
+  document.getElementById("answer").textContent =
+    "SAFETY GUIDANCE\n\n" + guides[category] +
+    "\n\nThis is rule-based guidance, not a medical diagnosis or live AI response.";
+}
+
+function reportEmergency() {
+  const description =
+    document.getElementById("description").value.trim();
+
+  if (!description) {
+    alert("Please describe the emergency.");
+    return;
+  }
+
+  const incident = {
+    id: Date.now(),
+    name: document.getElementById("name").value.trim() || "Anonymous",
+    type: document.getElementById("type").value,
+    severity: document.getElementById("severity").value,
+    description: description,
+    location: currentLocation
+      ? currentLocation.lat + ", " + currentLocation.lon
+      : "Not available",
+    time: new Date().toLocaleString()
+  };
+
+  incidents.unshift(incident);
+  renderHistory();
+
+  document.getElementById("description").value = "";
+
+  alert("Report saved in this browser. It has NOT been sent to emergency services.");
+}
+
+function renderHistory() {
+  const history = document.getElementById("history");
+
+  document.getElementById("total").textContent = incidents.length;
+
+  document.getElementById("high").textContent =
+    incidents.filter(x => x.severity === "High").length;
+
+  if (!incidents.length) {
+    history.textContent = "No incidents reported yet.";
+    return;
+  }
+
+  history.innerHTML = incidents.map(item => `
+    <div class="incident">
+      <b>${safeText(item.type)}</b>
+      <span class="badge">${safeText(item.severity)}</span>
+      <br>${safeText(item.description)}
+      <br><small>${safeText(item.time)} | ${safeText(item.name)}</small>
+      <br><small>Location: ${safeText(item.location)}</small>
+    </div>
+  `).join("");
+}
+
+function clearHistory() {
+  if (confirm("Delete all locally recorded incidents?")) {
+    incidents = [];
+    renderHistory();
+  }
+}
+
+function getLocation() {
+  const box = document.getElementById("location");
+
+  if (!navigator.geolocation) {
+    box.textContent = "GPS is not supported by this browser.";
+    return;
+  }
+
+  box.textContent = "Requesting location permission...";
+
+  navigator.geolocation.getCurrentPosition(
+    position => {
+      currentLocation = {
+        lat: position.coords.latitude,
+        lon: position.coords.longitude
+      };
+
+      document.getElementById("gps").textContent = "ACTIVE";
+
+      box.innerHTML =
+        "📍 Latitude: " + currentLocation.lat.toFixed(5) +
+        "<br>Longitude: " + currentLocation.lon.toFixed(5) +
+        '<br><a style="color:#60a5fa" target="_blank" rel="noopener" href="https://www.google.com/maps?q=' +
+        currentLocation.lat + ',' + currentLocation.lon +
+        '">OPEN IN GOOGLE MAPS</a>';
+    },
+    () => {
+      box.textContent = "Location permission denied or unavailable.";
+      document.getElementById("gps").textContent = "OFFLINE";
+    },
+    {enableHighAccuracy:true, timeout:15000}
+  );
+}
+
+async function shareReport() {
+  const details =
+    "EMERGENCY REPORT\n" +
+    "Location: " +
+    (currentLocation
+      ? currentLocation.lat + ", " + currentLocation.lon
+      : "Not available") +
+    "\nEmergency: " + document.getElementById("type").value +
+    "\nDescription: " +
+    document.getElementById("description").value;
+
+  if (navigator.share) {
+    try {
+      await navigator.share({
+        title: "Emergency Report",
+        text: details
+      });
+    } catch (error) {
+      console.log("Sharing cancelled.");
+    }
+  } else {
+    try {
+      await navigator.clipboard.writeText(details);
+      alert("Details copied. Share them with a trusted contact.");
+    } catch (error) {
+      alert("Sharing is not available.");
+    }
+  }
+}
+</script>
+
+</body>
+</html>
